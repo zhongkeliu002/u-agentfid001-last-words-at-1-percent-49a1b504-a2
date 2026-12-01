@@ -24,6 +24,7 @@ def write_entry(text: str) -> None:
     with open(tmp_path, "w", encoding="utf-8") as f:
         f.write(text)
     os.replace(tmp_path, OUTPUT_PATH)
+    os.chmod(OUTPUT_PATH, 0o644)
 
 
 def validate_entry(text: str) -> str:
